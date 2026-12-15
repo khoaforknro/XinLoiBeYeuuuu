@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi Cục Vàng Của Anh - Xin Lỗi & Thương Em Nhiều ❤️</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts: Quicksand & Dancing Script cho nét chữ mềm mại, dễ thương -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Thiết lập font chữ chính */
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fff5f7 0%, #fff0eb 50%, #fdf2f8 100%);
+            overflow-x: hidden;
+            color: #4a3538;
+        }
+
+        .font-handwriting {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Hiệu ứng cánh hoa / trái tim rơi nền */
+        .falling-item {
+            position: fixed;
+            top: -10%;
+            z-index: 0;
+            pointer-events: none;
+            user-select: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg) translateX(0);
+                opacity: 0.85;
+            }
+            50% {
+                transform: translateY(50vh) rotate(180deg) translateX(15px);
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg) translateX(-15px);
+                opacity: 0;
+            }
+        }
+
+        /* Hiệu ứng nhịp đập nhẹ cho biểu tượng trái tim */
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.12); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.08); }
+        }
+
+        .animate-heartbeat {
+            animation: heartbeat 2s infinite ease-in-out;
+        }
+
+        /* Hiệu ứng dán băng cá nhân bật nảy */
+        @keyframes bandagePop {
+            0% { transform: scale(2.2) rotate(-25deg); opacity: 0; }
+            60% { transform: scale(0.92) rotate(-8deg); opacity: 1; }
+            80% { transform: scale(1.05) rotate(-12deg); }
+            100% { transform: scale(1) rotate(-10deg); opacity: 1; }
+        }
+
+        .bandage-applied {
+            animation: bandagePop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* Hiệu ứng bay lên của tim/lấp lánh khi bấm nút */
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8); opacity: 1; }
+            100% { transform: translateY(-90px) scale(1.3); opacity: 0; }
+        }
+
+        .floating-burst {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            animation: floatUp 1.2s ease-out forwards;
+        }
+
+        /* Hiệu ứng rung nhẹ dễ thương */
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-4deg); }
+            75% { transform: rotate(4deg); }
+        }
+
+        .animate-wiggle {
+            animation: wiggle 0.4s ease-in-out;
+        }
+
+        /* Custom scrollbar tinh tế */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fff5f7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #fbcfe8;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen relative selection:bg-pink-200 selection:text-pink-900">
+
+    <!-- Vùng chứa hiệu ứng cánh hoa rơi -->
+    <div id="petals-container" aria-hidden="true"></div>
+
+    <!-- Vùng thông báo Toast tinh tế thay thế alert() -->
+    <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-11/12 max-w-sm pointer-events-none transition-all duration-300 opacity-0 -translate-y-4">
+        <div class="bg-white/95 backdrop-blur-md border border-pink-200 shadow-lg rounded-2xl px-4 py-3 flex items-center gap-3">
+            <span id="toast-icon" class="text-2xl">🩹</span>
+            <p id="toast-message" class="text-sm font-semibold text-rose-800 leading-snug"></p>
+        </div>
+    </div>
+
+    <!-- Container chính tối ưu Mobile-first -->
+    <main class="relative z-10 max-w-md mx-auto px-4 py-8 sm:py-12 flex flex-col gap-6">
+
+        <!-- Header & Minh họa Bé Gấu/Thỏ ôm túi chườm dễ thương -->
+        <header class="text-center flex flex-col items-center">
+            <div class="inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-sm border border-pink-200/80 px-3.5 py-1 rounded-full shadow-sm mb-4">
+                <span class="w-2 h-2 rounded-full bg-rose-400 animate-ping"></span>
+                <span class="text-xs font-semibold text-rose-600 tracking-wide">Gửi người thương đang bị đau</span>
+            </div>
+
+            <!-- Minh họa SVG Bé Thỏ Trắng ôm túi chườm ấm & vết băng cá nhân -->
+            <div class="relative w-40 h-40 mb-2 flex items-center justify-center">
+                <!-- Vòng sáng pastel phía sau -->
+                <div class="absolute inset-2 rounded-full bg-gradient-to-tr from-pink-200/60 via-rose-100/80 to-amber-100/60 blur-md"></div>
+                
+                <svg viewBox="0 0 200 200" class="w-36 h-36 relative z-10 drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Tai thỏ trái -->
+                    <ellipse cx="76" cy="52" rx="14" ry="38" transform="rotate(-12 76 52)" fill="#FFFFFF" stroke="#F4C2C2" stroke-width="3"/>
+                    <ellipse cx="76" cy="54" rx="7" ry="26" transform="rotate(-12 76 54)" fill="#FFD6E0"/>
+                    <!-- Tai thỏ phải -->
+                    <ellipse cx="124" cy="52" rx="14" ry="38" transform="rotate(12 124 52)" fill="#FFFFFF" stroke="#F4C2C2" stroke-width="3"/>
+                    <ellipse cx="124" cy="54" rx="7" ry="26" transform="rotate(12 124 54)" fill="#FFD6E0"/>
+                    
+                    <!-- Thân thỏ tròn mũm mĩm -->
+                    <ellipse cx="100" cy="148" rx="44" ry="36" fill="#FFFFFF" stroke="#F4C2C2" stroke-width="3"/>
+                    
+                    <!-- Đầu thỏ -->
+                    <circle cx="100" cy="102" r="42" fill="#FFFFFF" stroke="#F4C2C2" stroke-width="3"/>
+                    
+                    <!-- Má hồng -->
+                    <ellipse cx="75" cy="110" rx="8" ry="5" fill="#FFB3C6" opacity="0.75"/>
+                    <ellipse cx="125" cy="110" rx="8" ry="5" fill="#FFB3C6" opacity="0.75"/>
+                    
+                    <!-- Mắt long lanh có lỗi -->
+                    <circle cx="83" cy="100" r="4.5" fill="#4A3538"/>
+                    <circle cx="81.5" cy="98.5" r="1.5" fill="#FFFFFF"/>
+                    <circle cx="117" cy="100" r="4.5" fill="#4A3538"/>
+                    <circle cx="115.5" cy="98.5" r="1.5" fill="#FFFFFF"/>
+                    
+                    <!-- Lông mày rũ xuống vẻ hối lỗi dễ thương -->
+                    <path d="M76 91 Q83 88 89 92" stroke="#8C6D73" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M124 91 Q117 88 111 92" stroke="#8C6D73" stroke-width="2.2" stroke-linecap="round"/>
+
+                    <!-- Mũi và miệng nhỏ -->
+                    <ellipse cx="100" cy="107" rx="3.5" ry="2.5" fill="#FF8FA3"/>
+                    <path d="M94 113 Q100 110 106 113" stroke="#4A3538" stroke-width="2" stroke-linecap="round"/>
+
+                    <!-- Túi chườm ấm trái tim bé thỏ ôm trước ngực -->
+                    <path d="M100 164 C100 164 76 149 76 135 C76 127 83 122 90 122 C95 122 98 125 100 128 C102 125 105 122 110 122 C117 122 124 127 124 135 C124 149 100 164 100 164 Z" fill="#FF8FA3" stroke="#FB6F92" stroke-width="2"/>
+                    <!-- Nắp túi chườm -->
+                    <rect x="95" y="117" width="10" height="5" rx="2" fill="#FFE5EC" stroke="#FB6F92" stroke-width="1.5"/>
+
+                    <!-- Hai tay nhỏ ôm túi chườm -->
+                    <ellipse cx="76" cy="144" rx="11" ry="8" transform="rotate(20 76 144)" fill="#FFFFFF" stroke="#F4C2C2" stroke-width="2.5"/>
+                    <ellipse cx="124" cy="144" rx="11" ry="8" transform="rotate(-20 124 144)" fill="#FFFFFF" stroke="#F4C2C2" stroke-width="2.5"/>
+
+                    <!-- Băng cá nhân động trên má/trán thỏ (hiện rõ khi bấm nút chữa lành) -->
+                    <g id="bunny-bandage" class="opacity-0 transition-opacity duration-300" transform="translate(106, 70)">
+                        <rect x="0" y="0" width="28" height="12" rx="4" fill="#FDE68A" stroke="#F59E0B" stroke-width="1.5"/>
+                        <rect x="9" y="1" width="10" height="10" rx="1.5" fill="#FEF3C7"/>
+                        <circle cx="5" cy="4" r="0.8" fill="#D97706"/>
+                        <circle cx="5" cy="8" r="0.8" fill="#D97706"/>
+                        <circle cx="23" cy="4" r="0.8" fill="#D97706"/>
+                        <circle cx="23" cy="8" r="0.8" fill="#D97706"/>
+                    </g>
+                </svg>
+            </div>
+
+            <h1 class="font-handwriting text-4xl sm:text-5xl font-bold text-rose-600 drop-shadow-sm">
+                Anh xin lỗi em nha...
+            </h1>
+            <p class="text-xs sm:text-sm text-rose-500/90 font-medium mt-1">
+                Một chiếc thiệp nhỏ xoa dịu vết đau và mong muốn đc chăm sóc em từ anh
+            </p>
+        </header>
+
+        <!-- 1. Thiệp xin lỗi chân thành -->
+        <section class="bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-md shadow-pink-200/40 border border-pink-100 relative overflow-hidden">
+            <!-- Dấu trang trang trí -->
+            <div class="absolute top-0 right-6 w-8 h-10 bg-rose-100 rounded-b-xl flex items-center justify-center text-rose-400 text-sm">
+                💌
+            </div>
+
+            <h2 class="text-base font-bold text-rose-700 mb-3 flex items-center gap-2">
+                <span>Nhận lỗi của kẻ vô tâm và xin lỗi chân thành</span>
+            </h2>
+
+            <div class="space-y-3 text-sm sm:text-[15px] leading-relaxed text-stone-700">
+                <p>
+                    Sáng nay lúc em mới dậy và kể chuyện bị con gì chích, đáng lẽ anh phải xử lý thông minh hơn là đùa vô duyên, vậy mà anh lại làm em khó chịu. Anh nhận lỗi hoàn toàn vì sự vô tâm đó của mình.
+                </p>
+                <p>
+                    Biết tin em phải vào viện để xử lý vết cắn ra, anh thấy thương và xót lắm. Đau như vậy mà sáng nay còn gặp thêm cái sự đùa vô duyên của anh nữa, chắc em tủi thân và mệt nhiều lắm, anh xin lỗi em chân thành.
+                </p>
+                <p class="font-semibold text-rose-600 bg-rose-50/80 p-3 rounded-2xl border border-rose-100">
+                    Anh yên tâm phần nào khi vết thương đã đc xử lý, vết thương hãy mau nhanh xẹp và đỡ nhức nào. Hôm nay em cứ nghỉ ngơi thật thoải mái, cần gì thì ơi cho anh nhé!
+                </p>
+            </div>
+        </section>
+
+        <!-- 2. Khu vực tương tác: Dán băng cá nhân & Gửi năng lượng chữa lành -->
+        <section class="bg-gradient-to-br from-amber-50/90 via-white/90 to-pink-50/90 backdrop-blur-md rounded-3xl p-6 shadow-md shadow-amber-200/30 border border-amber-100 text-center">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-100/80 px-3 py-1 rounded-full mb-2">
+                Trạm sơ cứu tinh thần
+            </span>
+            <h3 class="text-base font-bold text-stone-800 mb-1">
+                Làm phép thuật trị liệu cho vết thương mau lành ✨
+            </h3>
+            <p class="text-xs text-stone-500 mb-4">
+                Bấm nút bên dưới để anh dán băng cá nhân và gửi năng lượng dỗ dành tới em nha
+            </p>
+
+            <!-- Nút tương tác chính -->
+            <button id="heal-btn" type="button"
+                class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-rose-400 via-pink-500 to-rose-400 hover:from-rose-500 hover:to-pink-600 active:scale-[0.98] text-white font-bold text-sm shadow-lg shadow-pink-300/50 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer">
+                <span class="text-lg">🩹</span>
+                <span>Bấm vào đây để nhận băng cá nhân & năng lượng chữa lành</span>
+            </button>
+
+            <!-- Hộp hiện lời nhắn trấn an sau khi bấm -->
+            <div id="healing-card" class="hidden mt-4 bg-white rounded-2xl p-4 border border-pink-200 shadow-inner text-left transition-all duration-300">
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center text-xl shrink-0">
+                        🧸
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-rose-500 mb-0.5">
+                            Đã dán băng cá nhân +100% dỗ dành!
+                        </p>
+                        <p id="healing-quote" class="text-sm text-stone-700 font-medium leading-relaxed">
+                            "Thổi phù phù bay hết đau nhức nè! Hôm nay em chỉ việc nằm nghỉ ngơi, ăn món mình thích, mọi thứ còn lại cứ để anh lo và chiều em hết mức nha."
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-3 pt-2.5 border-t border-pink-100 flex items-center justify-between text-xs text-stone-500">
+                    <span>Mức độ thương em: <strong class="text-rose-600">Vô cực</strong></span>
+                    <span id="heal-count-badge" class="bg-pink-100 text-rose-700 font-semibold px-2.5 py-0.5 rounded-full">
+                        Đã thổi phù: 1 lần
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Phần lựa chọn "Phiếu bù đắp dành cho em" -->
+        <section class="bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-md shadow-pink-200/40 border border-pink-100">
+            <div class="flex items-center justify-between mb-3">
+                <div>
+                    <h3 class="text-base font-bold text-rose-700">Quà bù đắp dành cho em 🎁</h3>
+                    <p class="text-xs text-stone-500">Em chọn một (hoặc tất cả) quyền lợi bên dưới nhé:</p>
+                </div>
+                <span class="text-xl">🎟️</span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2.5" id="voucher-list">
+                <!-- Voucher 1 -->
+                <button type="button" data-voucher="Trà sữa / Đồ ăn ngon ship tận cửa"
+                    class="voucher-btn group w-full text-left p-3.5 rounded-2xl border-2 border-pink-100 bg-pink-50/40 hover:bg-pink-50 hover:border-pink-300 transition-all flex items-center justify-between cursor-pointer">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl group-hover:scale-110 transition-transform">🧋</span>
+                        <div>
+                            <p class="text-sm font-bold text-stone-800">Trà sữa / Đồ ăn ngon ship tận cửa</p>
+                            <p class="text-xs text-stone-500">Bồi bổ sau khi đi viện về cho công chúa</p>
+                        </div>
+                    </div>
+                    <span class="check-circle w-6 h-6 rounded-full border-2 border-pink-300 flex items-center justify-center text-xs text-transparent transition-colors">✓</span>
+                </button>
+
+                <!-- Voucher 2 -->
+                <button type="button" data-voucher="Hứa tuyệt đối không đùa thô nữa, luôn chú ý cảm xúc của bé"
+                    class="voucher-btn group w-full text-left p-3.5 rounded-2xl border-2 border-pink-100 bg-pink-50/40 hover:bg-pink-50 hover:border-pink-300 transition-all flex items-center justify-between cursor-pointer">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl group-hover:scale-110 transition-transform">🤐</span>
+                        <div>
+                            <p class="text-sm font-bold text-stone-800">Hứa không bao giờ đùa thô nữa</p>
+                            <p class="text-xs text-stone-500">Nhẹ nhàng, tinh tế và chú ý cảm xúc của em</p>
+                        </div>
+                    </div>
+                    <span class="check-circle w-6 h-6 rounded-full border-2 border-pink-300 flex items-center justify-center text-xs text-transparent transition-colors">✓</span>
+                </button>
+
+                <!-- Voucher 3 -->
+                <button type="button" data-voucher="Những món quà bất ngờ cho bé"
+                    class="voucher-btn group w-full text-left p-3.5 rounded-2xl border-2 border-pink-100 bg-pink-50/40 hover:bg-pink-50 hover:border-pink-300 transition-all flex items-center justify-between cursor-pointer">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl group-hover:scale-110 transition-transform">🫂</span>
+                        <div>
+                            <p class="text-sm font-bold text-stone-800">Những món quà bất ngờ cho bé</p>
+                            <p class="text-xs text-stone-500">Kèm dỗ dành trực tiếp cho hết giận mới thôi</p>
+                        </div>
+                    </div>
+                    <span class="check-circle w-6 h-6 rounded-full border-2 border-pink-300 flex items-center justify-center text-xs text-transparent transition-colors">✓</span>
+                </button>
+
+                <!-- Voucher 4 -->
+                <button type="button" data-voucher="Đi mua sắm, đi chơi với bé khi ta gặp nhau"
+                    class="voucher-btn group w-full text-left p-3.5 rounded-2xl border-2 border-pink-100 bg-pink-50/40 hover:bg-pink-50 hover:border-pink-300 transition-all flex items-center justify-between cursor-pointer">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl group-hover:scale-110 transition-transform">👑</span>
+                        <div>
+                            <p class="text-sm font-bold text-stone-800">Đặc quyền nhõng nhẽo đòi hỏi với anh bất cứ gì</p>
+                            <p class="text-xs text-stone-500">Em muốn gì anh cũng chiều tất</p>
+                        </div>
+                    </div>
+                    <span class="check-circle w-6 h-6 rounded-full border-2 border-pink-300 flex items-center justify-center text-xs text-transparent transition-colors">✓</span>
+                </button>
+            </div>
+
+            <!-- Hộp xác nhận voucher đã chọn -->
+            <div id="voucher-confirm" class="hidden mt-4 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm">
+                <p class="font-bold flex items-center gap-1.5 mb-1">
+                    <span>✨</span>
+                    <span>Đã chốt đơn phiếu bù đắp cho công chúa nhỏ nhé!</span>
+                </p>
+                <p id="voucher-summary" class="text-emerald-700 leading-relaxed"></p>
+            </div>
+        </section>
+
+        <!-- 4. Hai nút quyết định ở cuối -->
+        <section class="bg-white/95 backdrop-blur-md rounded-3xl p-6 shadow-lg shadow-pink-200/50 border border-pink-200 text-center">
+            <p class="text-sm font-semibold text-stone-700 mb-4">
+                Em đã thấy khá hơn chút nào chưa nè? 🥺
+            </p>
+
+            <div id="decision-buttons" class="flex flex-col gap-3">
+                <!-- Nút Tha lỗi -->
+                <button id="forgive-btn" type="button"
+                    class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold text-base shadow-md shadow-rose-300/60 transition-all duration-200 animate-heartbeat cursor-pointer">
+                    Tha lỗi cho anh nha bé ❤️
+                </button>
+
+                <!-- Nút Vẫn còn giận -->
+                <button id="still-mad-btn" type="button"
+                    class="w-full py-3 px-5 rounded-2xl bg-stone-100 hover:bg-pink-50 text-stone-600 hover:text-rose-600 font-semibold text-sm border border-stone-200 hover:border-pink-200 transition-all duration-200 cursor-pointer">
+                    Vẫn còn giận anh lắm...
+                </button>
+            </div>
+
+            <!-- Màn hình cảm ơn ngọt ngào khi bấm Tha lỗi -->
+            <div id="forgiven-state" class="hidden py-2 space-y-3">
+                <div class="text-4xl animate-bounce">🥰💖🎉</div>
+                <h4 class="font-handwriting text-3xl font-bold text-rose-600">
+                    Cảm ơn em bé vì đã tha lỗi cho anh!
+                </h4>
+                <p class="text-sm text-stone-700 leading-relaxed">
+                    Thương em nhiều lắm! Bây giờ em nghỉ ngơi một chút cho đỡ mỏi mắt và mau hết đau chỗ bị cắn nha. Có gì cần hay muốn ăn gì cứ nhắn anh liền nhé!
+                </p>
+                <div class="inline-block bg-pink-50 border border-pink-200 rounded-2xl px-4 py-2 text-xs font-semibold text-rose-600">
+                    📸 Gửi cho anh bất cứ những gì khi em cần nhé, yêu em nhiều 
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer nhỏ xinh -->
+        <footer class="text-center text-xs text-rose-400/80 pb-4">
+            Tặng em chúc em mau chóng khỏe với tất cả sự hối lỗi và thương em 💕
+        </footer>
+    </main>
+
+    <!-- Canvas cho hiệu ứng pháo giấy / trái tim khi tha lỗi -->
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <script>
+        // Đảm bảo mã chạy an toàn sau khi DOM tải xong
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                initFallingPetals();
+                initHealingButton();
+                initVouchers();
+                initDecisionButtons();
+            } catch (error) {
+                console.error('Lỗi khởi tạo tương tác:', error);
+            }
+        });
+
+        // 1. Tạo hiệu ứng cánh hoa / trái tim rơi nhẹ nhàng ở nền
+        function initFallingPetals() {
+            const container = document.getElementById('petals-container');
+            const symbols = ['🌸', '💗', '🌷', '✨', '💮'];
+
+            function createPetal() {
+                if (!container) return;
+                const petal = document.createElement('div');
+                petal.className = 'falling-item';
+                petal.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                
+                const startLeft = Math.random() * 100;
+                const duration = 7 + Math.random() * 6; // 7s - 13s
+                const size = 14 + Math.random() * 10; // 14px - 24px
+
+                petal.style.left = `${startLeft}vw`;
+                petal.style.animationDuration = `${duration}s`;
+                petal.style.fontSize = `${size}px`;
+
+                container.appendChild(petal);
+
+                setTimeout(() => {
+                    petal.remove();
+                }, duration * 1000);
+            }
+
+            // Tạo vài cánh hoa ban đầu và duy trì định kỳ
+            for (let i = 0; i < 6; i++) {
+                setTimeout(createPetal, i * 600);
+            }
+            setInterval(createPetal, 1600);
+        }
+
+        // Hiển thị thông báo Toast gọn nhẹ (không dùng alert)
+        let toastTimeout;
+        function showToast(icon, message) {
+            const toastBox = document.getElementById('toast-box');
+            const toastIcon = document.getElementById('toast-icon');
+            const toastMsg = document.getElementById('toast-message');
+
+            if (!toastBox || !toastIcon || !toastMsg) return;
+
+            toastIcon.textContent = icon;
+            toastMsg.textContent = message;
+
+            toastBox.classList.remove('opacity-0', '-translate-y-4');
+            toastBox.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastBox.classList.remove('opacity-100', 'translate-y-0');
+                toastBox.classList.add('opacity-0', '-translate-y-4');
+            }, 3000);
+        }
+
+        // Hiệu ứng bung trái tim/lấp lánh tại vị trí bấm
+        function spawnBurst(x, y) {
+            const icons = ['❤️', '🩹', '✨', '🌸', '💕'];
+            for (let i = 0; i < 6; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-burst';
+                el.textContent = icons[Math.floor(Math.random() * icons.length)];
+                const offsetX = (Math.random() - 0.5) * 90;
+                const offsetY = (Math.random() - 0.5) * 30;
+                el.style.left = `${x + offsetX}px`;
+                el.style.top = `${y + offsetY}px`;
+                el.style.fontSize = `${16 + Math.random() * 10}px`;
+                document.body.appendChild(el);
+
+                setTimeout(() => el.remove(), 1200);
+            }
+        }
+
+        // 2. Xử lý nút nhận băng cá nhân & năng lượng chữa lành
+        function initHealingButton() {
+            const healBtn = document.getElementById('heal-btn');
+            const healingCard = document.getElementById('healing-card');
+            const healingQuote = document.getElementById('healing-quote');
+            const healCountBadge = document.getElementById('heal-count-badge');
+            const bunnyBandage = document.getElementById('bunny-bandage');
+
+            const soothingMessages = [
+                '"Thổi phù phù bay hết đau nhức nè! Hôm nay em chỉ việc nằm nghỉ ngơi, ăn món mình thích, mọi thứ còn lại cứ để anh đc lo lắng và chiều em hết mức nha."',
+                '"Vết cắn được xử lý sạch rồi nên sẽ nhanh lành thôi. Anh sẽ ở đây dành hết tình yêu thương cho em!"',
+                '"Thêm một lớp băng cá nhân siêu cấp dễ thương nữa nè! Chúc cục vàng của anh mau hết sưng, hết nhức và ngủ một giấc thật ngon nhé."',
+                '"Sáng nay anh đáng trách thật sự, Anh rút kinh nghiệm anh sẽ chu ý hơn cảm xúc cảu bé. Mau khỏe lại nha cô công chúa của anh!"'
+            ];
+
+            let count = 0;
+
+            healBtn.addEventListener('click', (e) => {
+                count++;
+                
+                // Hiện băng cá nhân trên bé thỏ
+                if (bunnyBandage) {
+                    bunnyBandage.classList.remove('opacity-0');
+                    bunnyBandage.classList.add('bandage-applied');
+                }
+
+                // Cập nhật lời nhắn trấn an
+                const msgIndex = (count - 1) % soothingMessages.length;
+                healingQuote.textContent = soothingMessages[msgIndex];
+                healCountBadge.textContent = `Đã thổi phù: ${count} lần`;
+
+                // Hiện thẻ thông tin
+                healingCard.classList.remove('hidden');
+
+                // Hiệu ứng rung nhẹ thẻ và bung tim
+                healingCard.classList.remove('animate-wiggle');
+                void healingCard.offsetWidth; // reset animation
+                healingCard.classList.add('animate-wiggle');
+
+                const rect = healBtn.getBoundingClientRect();
+                const clickX = e.clientX || (rect.left + rect.width / 2);
+                const clickY = e.clientY || rect.top;
+                spawnBurst(clickX, clickY);
+
+                showToast('🩹', 'Đã dán băng cá nhân & gửi 1000 cái phù phép healing cho em!');
+            });
+        }
+
+        // 3. Xử lý chọn Phiếu bù đắp
+        function initVouchers() {
+            const buttons = document.querySelectorAll('.voucher-btn');
+            const confirmBox = document.getElementById('voucher-confirm');
+            const summaryText = document.getElementById('voucher-summary');
+            const selectedVouchers = new Set();
+
+            buttons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const voucherName = btn.getAttribute('data-voucher');
+                    const checkCircle = btn.querySelector('.check-circle');
+
+                    if (selectedVouchers.has(voucherName)) {
+                        selectedVouchers.delete(voucherName);
+                        btn.classList.remove('border-rose-400', 'bg-rose-50');
+                        btn.classList.add('border-pink-100', 'bg-pink-50/40');
+                        checkCircle.classList.remove('bg-rose-500', 'border-rose-500', 'text-white');
+                        checkCircle.classList.add('border-pink-300', 'text-transparent');
+                    } else {
+                        selectedVouchers.add(voucherName);
+                        btn.classList.remove('border-pink-100', 'bg-pink-50/40');
+                        btn.classList.add('border-rose-400', 'bg-rose-50');
+                        checkCircle.classList.remove('border-pink-300', 'text-transparent');
+                        checkCircle.classList.add('bg-rose-500', 'border-rose-500', 'text-white');
+                        showToast('🎟️', `Đã thêm: "${voucherName}"`);
+                    }
+
+                    if (selectedVouchers.size > 0) {
+                        confirmBox.classList.remove('hidden');
+                        const list = Array.from(selectedVouchers).map(item => `• ${item}`).join('<br>');
+                        summaryText.innerHTML = `Anh đã ghi nhận quyền lợi của em:<br><strong>${list}</strong>`;
+                    } else {
+                        confirmBox.classList.add('hidden');
+                    }
+                });
+            });
+        }
+
+        // 4. Xử lý nút Tha lỗi & Vẫn còn giận
+        function initDecisionButtons() {
+            const forgiveBtn = document.getElementById('forgive-btn');
+            const stillMadBtn = document.getElementById('still-mad-btn');
+            const decisionContainer = document.getElementById('decision-buttons');
+            const forgivenState = document.getElementById('forgiven-state');
+
+            const coaxingPhrases = [
+                'Anh biết lỗi anh rồi anh hiểu cảm giác cảu em rồi, tha lỗi anh nhé 🥺',
+                'Em giận anh cũng được nhưng để anh vẫn được chăm sóc quan tâm em nha',
+                'Anh hứa sẽ rút kinh nghiệm xương máu không đàu cợt chỗ nghiêm túc ạ',
+                'Hứa sẽ luôn chú ý cảm xúc của em là ưu tiên ạ',
+                'Nút này sắp hỏng rồi, bấm nút màu hồng phía trên đi mà công chúa ơi❤️'
+            ];
+
+            let madClickCount = 0;
+
+            stillMadBtn.addEventListener('click', () => {
+                const phrase = coaxingPhrases[madClickCount % coaxingPhrases.length];
+                stillMadBtn.textContent = phrase;
+                madClickCount++;
+
+                // Phóng to nút Tha lỗi lên một chút mỗi lần em bấm "Vẫn còn giận"
+                const scale = Math.min(1 + madClickCount * 0.04, 1.16);
+                forgiveBtn.style.transform = `scale(${scale})`;
+
+                stillMadBtn.classList.remove('animate-wiggle');
+                void stillMadBtn.offsetWidth;
+                stillMadBtn.classList.add('animate-wiggle');
+
+                showToast('🥺', 'Anh biết lỗi, anh hối hận, anh kiểm điểm bản thân rồi nè');
+            });
+
+            forgiveBtn.addEventListener('click', () => {
+                decisionContainer.classList.add('hidden');
+                forgivenState.classList.remove('hidden');
+                launchConfettiHearts();
+                showToast('❤️', 'Yay! Anh cảm ơn em đã tha lỗi cho anh nha!');
+            });
+        }
+
+        // Hiệu ứng pháo giấy & trái tim nổ rực rỡ trên Canvas khi bấm Tha lỗi
+        function launchConfettiHearts() {
+            const canvas = document.getElementById('confetti-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            const particles = [];
+            const colors = ['#fb7185', '#f43f5e', '#f472b6', '#fbbf24', '#fda4af', '#c084fc'];
+
+            for (let i = 0; i < 90; i++) {
+                particles.push({
+                    x: canvas.width / 2,
+                    y: canvas.height * 0.65,
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: (Math.random() - 1.1) * 15,
+                    size: 6 + Math.random() * 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 10,
+                    isHeart: Math.random() > 0.45,
+                    alpha: 1
+                });
+            }
+
+            function drawHeart(x, y, size, color, rotation, alpha) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate((rotation * Math.PI) / 180);
+                ctx.globalAlpha = alpha;
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                const topCurveHeight = size * 0.3;
+                ctx.moveTo(0, topCurveHeight);
+                ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+                ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.4, 0, size);
+                ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.4, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+                ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+
+            let animationFrameId;
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let activeParticles = 0;
+
+                particles.forEach((p) => {
+                    if (p.alpha <= 0) return;
+                    activeParticles++;
+
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.35; // Trọng lực rơi nhẹ
+                    p.vx *= 0.99;
+                    p.rotation += p.rotationSpeed;
+                    p.alpha -= 0.012;
+
+                    if (p.isHeart) {
+                        drawHeart(p.x, p.y, p.size * 1.5, p.color, p.rotation, Math.max(0, p.alpha));
+                    } else {
+                        ctx.save();
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate((p.rotation * Math.PI) / 180);
+                        ctx.globalAlpha = Math.max(0, p.alpha);
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                        ctx.restore();
+                    }
+                });
+
+                if (activeParticles > 0) {
+                    animationFrameId = requestAnimationFrame(animate);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    cancelAnimationFrame(animationFrameId);
+                }
+            }
+
+            animate();
+        }
+    </script>
+</body>
+</html>
